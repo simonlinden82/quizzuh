@@ -93,6 +93,10 @@ for (let p = 0; p < slots.length; p += per) {
     marks += `<div class="mark v" style="left:${x}mm;top:${Y0 - 7}mm"></div><div class="mark v" style="left:${x}mm;top:${Y0 + ROWS * CH + 2}mm"></div>`; }
   for (let r = 0; r <= ROWS; r++) { const y = Y0 + r * CH;
     marks += `<div class="mark h" style="top:${y}mm;left:${X0 - 8}mm"></div><div class="mark h" style="top:${y}mm;left:${X0 + COLS * CW + 2}mm"></div>`; }
+  // Full-length cutting lines through every card edge (front pages only), so every strip you cut off still
+  // carries the lines for the next cuts. They run through the white edges between cards and are cut away.
+  for (let c = 0; c <= COLS; c++) marks += `<div class="cut v" style="left:${X0 + c * CW}mm"></div>`;
+  for (let r = 0; r <= ROWS; r++) marks += `<div class="cut h" style="top:${Y0 + r * CH}mm"></div>`;
   const pageNo = p / per + 1;
   pages += `<section class="page">${marks}${chunk.map((s, i) => place(s[0], i, false)).join("")}
 </section>`;
@@ -112,6 +116,9 @@ body { font-family: Inter, sans-serif; color: #1a0f1f; -webkit-print-color-adjus
 .mark { position: absolute; background: #000; }
 .mark.v { width: .2mm; height: 5mm; margin-left: -.1mm; }
 .mark.h { height: .2mm; width: 6mm; margin-top: -.1mm; }
+.cut { position: absolute; background: #9a9a9a; }
+.cut.v { top: 0; bottom: 0; width: .15mm; margin-left: -.075mm; }
+.cut.h { left: 0; right: 0; height: .15mm; margin-top: -.075mm; }
 .foot { position: absolute; bottom: 5mm; width: 100%; text-align: center; font-size: 2.4mm; color: #888; }
 .card { width: 100%; height: 100%; padding: 2.5mm; }
 .frame { width: 100%; height: 100%; border: .4mm solid #e7d6dd; border-radius: 3.5mm; display: flex; flex-direction: column; align-items: center; padding: 3mm 2.5mm; }
