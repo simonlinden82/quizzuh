@@ -116,7 +116,7 @@ body { font-family: Inter, sans-serif; color: #1a0f1f; -webkit-print-color-adjus
 .mark { position: absolute; background: #000; }
 .mark.v { width: .2mm; height: 5mm; margin-left: -.1mm; }
 .mark.h { height: .2mm; width: 6mm; margin-top: -.1mm; }
-.cut { position: absolute; background: #9a9a9a; }
+.cut { position: absolute; background: #bfbfbf; } /* 25 % black */
 .cut.v { top: 0; bottom: 0; width: .15mm; margin-left: -.075mm; }
 .cut.h { left: 0; right: 0; height: .15mm; margin-top: -.075mm; }
 .foot { position: absolute; bottom: 5mm; width: 100%; text-align: center; font-size: 2.4mm; color: #888; }
